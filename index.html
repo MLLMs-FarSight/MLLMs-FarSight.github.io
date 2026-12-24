@@ -269,16 +269,18 @@
   </div>
 </div>
 
-<section class="section" style="margin-top: -2.6rem;">
-  <figure class="image is-centered" style="width: 120%; margin: 0 auto 1rem; text-align: center;">
-    <img 
-      src="./static/images/exp.png" 
-      alt="image" 
-      style="width: 120%; height: auto;" 
-      loading="lazy"
-    />
-    <figcaption style="text-align: center;">
-     Qualitative Visualization of FarSight in Image Understanding Task on LLaVA-1.5. (a) Comparison of the average attention allocation to images during text generation among Base (Vanilla MLLMs), EDVT and our FarSight; (b) Visual attention decay across different methods within the generation of 60 text tokens; (c) FarSight's attention distribution on images under varying decay rat $\sigma$. More detailed visualizations of images and videos are provided in Appendix F.
+<section class="section" id="figure-7" style="margin-top: -2.6rem; padding-inline: 1rem;">
+  <figure class="image is-centered" style="width: 100%; margin: 0 auto 1rem;">
+    <a href="./static/images/exp.png?v=39c417695f" style="display: block;" aria-label="Open Figure 7 at full resolution">
+      <img
+        src="./static/images/exp.png?v=39c417695f"
+        alt="Visual attention before decoding. The share of attention on image patches for Base and FarSight is 8.75% and 30.78% for the dog, 9.67% and 31.58% for the cat, and 11.18% and 33.92% for the orange."
+        width="4500" height="2580" style="width: 100%; height: auto;" loading="lazy"
+      />
+    </a>
+    <figcaption class="content" style="max-width: 800px; margin: 1.25rem auto 0; text-align: left;">
+      <p><strong><a href="https://arxiv.org/html/2505.16652v3#S5.F7">Figure 7 (arXiv v3)</a>.</strong> Visual attention at the final prompt token. Each method received the same image and question before any answer token was selected. We averaged the weights on each of 576 image patches over 32 layers and 32 heads per layer. Colors share a logarithmic scale. Percentages give the total weight on image patches. These are new measurements of prompt attention.</p>
+      <p>In all three examples, the public FarSight patch (<a href="https://github.com/Feilong607/FarSight/tree/9de93c8be8d1932d416c5d7ade0be52108b08bbf">9de93c8</a>, σ = 0.8) assigned more attention to the image than Base. The highest-weight patch was unchanged. FarSight produced no substantive answers with greedy decoding. These maps alone cannot establish better localization, sustained attention during generation, or fewer hallucinations.</p>
     </figcaption>
   </figure>
 </section>
